@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#171b19" />
+  <rect x="4" y="4" width="26" height="26" fill="#ff4a1c" />
+  <rect x="2" y="2" width="26" height="26" fill="#f5c332" stroke="#0f1110" stroke-width="2.5" />
   <text
-    x="16"
-    y="21"
+    x="15"
+    y="19.5"
     text-anchor="middle"
-    fill="#faf7f1"
+    fill="#0f1110"
     font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-    font-size="13.5"
-    font-weight="600"
+    font-size="13"
+    font-weight="800"
     letter-spacing="-0.5"
   >RL</text>
 </svg>
