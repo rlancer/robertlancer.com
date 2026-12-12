@@ -3,105 +3,366 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Robert Lancer</title>
+    <title>Robert Lancer — Dunder Quest &amp; exuvia</title>
     <meta
       name="description"
-      content="Robert Lancer, software engineer. Ember Trail, Lobster, Sandglass, and Letter Blocks."
+      content="Robert Lancer, software engineer in New York. Creator of Dunder Quest (pixel-art programming games) and exuvia (an open-source data workbench where the graph is the interface)."
     />
-    <meta name="theme-color" content="#07060b" />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta property="og:title" content="Robert Lancer" />
+    <meta
+      property="og:description"
+      content="Creator of Dunder Quest (dunderquest.com) and exuvia (exuvia.run)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://robertlancer.com" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,40..50,400..600;1,9..144,40..50,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="stars" aria-hidden="true"></div>
-    <p class="banner">Staging</p>
-    <main class="page">
-      <header class="marquee">
-        <p class="eyebrow">Software engineer</p>
-        <h1>Robert<br />Lancer</h1>
-        <p class="tag">Defend the work. Fire at will.</p>
-      </header>
+    <p class="staging-banner">Staging</p>
 
-      <section class="cabinet" aria-label="Arcade cabinet">
-        <div class="bezel">
-          <div class="screen">
-            <div class="hud">
-              <p>SCORE <span id="score">0000</span></p>
-              <p>HI <span id="hi">0000</span></p>
-              <p>LIVES <span id="lives">3</span></p>
-            </div>
-            <canvas id="playfield" width="224" height="240" aria-label="Playable space defense. Move with the arrow keys and fire with the space bar."></canvas>
-            <div class="scanlines" aria-hidden="true"></div>
-            <div class="glare" aria-hidden="true"></div>
-            <div class="overlay" id="overlay">
-              <p class="overlay-kicker" id="overlay-kicker">Credit 00</p>
-              <p class="overlay-title" id="overlay-title">Press start</p>
-              <button type="button" id="start" class="coin">Insert coin</button>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#top" id="brand-home">
+          <span class="brand-mark" aria-hidden="true">RL</span>
+          <span>Robert Lancer</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="#dunder-quest" id="nav-dunderquest">Dunder Quest</a>
+          <a class="nav-link" href="#exuvia" id="nav-exuvia">exuvia</a>
+          <a
+            class="nav-link nav-link--external"
+            href="https://github.com/rlancer"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="nav-github"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell">
+          <p class="hero-eyebrow reveal">Software engineer · New York</p>
+          <div class="hero-grid reveal reveal-delay-1">
+            <h1 class="hero-title">Robert<br />Lancer</h1>
+            <div class="hero-aside">
+              <p class="hero-lede">
+                Independent software built with a bias toward clarity and craft—currently focused on
+                interactive programming games and graph-native data tooling.
+              </p>
             </div>
           </div>
-          <div class="controls">
-            <button type="button" id="left" aria-label="Move left">◀</button>
-            <button type="button" id="fire" aria-label="Fire">Fire</button>
-            <button type="button" id="right" aria-label="Move right">▶</button>
-            <button type="button" id="mute" aria-pressed="false">Sound on</button>
-          </div>
-          <p class="hint">Arrows move. Space fires. M mutes.</p>
+
+          <ul class="hero-index reveal reveal-delay-2" aria-label="Featured projects">
+            <li class="index-item index-item--dq">
+              <a href="#dunder-quest" id="jump-dunderquest">
+                <span class="index-left">
+                  <span class="index-num">01</span>
+                  <span class="index-name">Dunder Quest</span>
+                </span>
+                <span class="index-domain">dunderquest.com ↓</span>
+              </a>
+            </li>
+            <li class="index-item index-item--exuvia">
+              <a href="#exuvia" id="jump-exuvia">
+                <span class="index-left">
+                  <span class="index-num">02</span>
+                  <span class="index-name">exuvia</span>
+                </span>
+                <span class="index-domain">exuvia.run ↓</span>
+              </a>
+            </li>
+          </ul>
         </div>
-        <div class="grill" aria-hidden="true"></div>
       </section>
 
-      <section class="work" aria-labelledby="work-heading">
-        <h2 id="work-heading">Bases</h2>
-        <ul class="work-list">
-          <li>
-            <a class="work-link" href="https://ember-trail.robertlancer.com">
-              <span class="pts">400</span>
-              <span class="work-name">Ember Trail</span>
-              <span class="work-host">ember-trail.robertlancer.com</span>
-              <span class="work-line">A pebble's journey to the kiln. Three stages, built in Godot.</span>
+      <!-- Project 01: Dunder Quest -->
+      <section class="project" id="dunder-quest" aria-labelledby="dq-heading">
+        <div class="shell project-grid">
+          <div class="project-body">
+            <p class="project-kicker">
+              <span>01</span>
+              <span class="project-kicker-sep" aria-hidden="true">/</span>
+              <span>dunderquest.com</span>
+            </p>
+            <h2 class="project-title" id="dq-heading">Dunder Quest</h2>
+            <p class="project-summary">
+              Free pixel-art games, live browser playgrounds, quizzes, and one-minute lessons that
+              teach real programming—from Python and Rust to Git, SQL, Docker, and CSS. Every
+              snippet is checked against the real tool, with no sign-up required.
+            </p>
+
+            <dl class="specs" aria-label="Dunder Quest highlights">
+              <div class="spec-item">
+                <dt class="spec-value">10 games</dt>
+                <dd class="spec-label">one skill each</dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-value">57 levels</dt>
+                <dd class="spec-label">browser playable</dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-value">80 lessons</dt>
+                <dd class="spec-label">one-minute shorts</dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-value">6 sandboxes</dt>
+                <dd class="spec-label">live playgrounds</dd>
+              </div>
+            </dl>
+
+            <div class="catalog" aria-label="Explore Dunder Quest topics">
+              <p class="catalog-label">Explore the 10 games</p>
+              <div class="topic-tabs" role="tablist" aria-label="Programming topics">
+                <button type="button" class="topic-btn" role="tab" aria-selected="true" data-topic="python" id="topic-python">Python</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="javascript" id="topic-javascript">JavaScript</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="rust" id="topic-rust">Rust</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="git" id="topic-git">Git</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="sql" id="topic-sql">SQL</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="regex" id="topic-regex">Regex</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="shell" id="topic-shell">Shell</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="http" id="topic-http">HTTP</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="docker" id="topic-docker">Docker</button>
+                <button type="button" class="topic-btn" role="tab" aria-selected="false" data-topic="css" id="topic-css">CSS</button>
+              </div>
+              <div class="topic-detail" aria-live="polite">
+                <p class="topic-detail-head">
+                  <span class="topic-game-title" id="dq-game-title">Dunder Quest</span>
+                  <span class="topic-game-meta" id="dq-game-meta">Platformer · 6 stages</span>
+                </p>
+                <p class="topic-game-desc" id="dq-game-desc">
+                  A squire on a very silly quest for the Grail. Slice a list to lay a bridge, loop a
+                  lift up a cave wall, and duel the Bridgekeeper by jumping into the right answer.
+                </p>
+              </div>
+            </div>
+
+            <div class="actions">
+              <a
+                class="btn btn--pine"
+                href="https://dunderquest.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="cta-dunderquest"
+              >
+                <span>Visit dunderquest.com</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="secondary-links">
+                <a
+                  class="text-link"
+                  href="https://dunderquest.com/play/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="link-dq-play"
+                  >Play now ↗</a
+                >
+                <a
+                  class="text-link"
+                  href="https://youtube.com/@dunderquest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="link-dq-youtube"
+                  >YouTube trailers ↗</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-media">
+            <a
+              class="frame-link"
+              href="https://dunderquest.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Dunder Quest at dunderquest.com"
+              id="art-dunderquest"
+            >
+              <figure class="art-frame">
+                <div class="art-viewport">
+                  <picture>
+                    <source srcset="/img/dunderquest.webp" type="image/webp" />
+                    <img
+                      src="/img/dunderquest.jpg"
+                      alt="Pixel-art illustration of a medieval squire crossing a stone bridge over a misty sunlit valley toward a hilltop castle"
+                      width="1152"
+                      height="864"
+                      fetchpriority="high"
+                    />
+                  </picture>
+                </div>
+                <figcaption class="art-caption">
+                  <span>dunderquest.com · Free in your browser</span>
+                  <span class="art-caption-action" aria-hidden="true">Explore →</span>
+                </figcaption>
+              </figure>
             </a>
-          </li>
-          <li>
-            <a class="work-link" href="https://lobster.mp">
-              <span class="pts">300</span>
-              <span class="work-name">Lobster</span>
-              <span class="work-host">lobster.mp</span>
-              <span class="work-line">Ask the options tape. Answers come from the market.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project 02: exuvia -->
+      <section class="project project--reversed" id="exuvia" aria-labelledby="exuvia-heading">
+        <div class="shell project-grid">
+          <div class="project-body">
+            <p class="project-kicker">
+              <span>02</span>
+              <span class="project-kicker-sep" aria-hidden="true">/</span>
+              <span>exuvia.run</span>
+            </p>
+            <h2 class="project-title" id="exuvia-heading">exuvia</h2>
+            <p class="project-summary">
+              An open-source data workbench where the graph is the interface. Turn plain Python and
+              SQL files into scheduled nodes, keep every run's output as Parquet in your own bucket,
+              build sandboxed React views on top, and work alongside an AI agent on the same canvas.
+            </p>
+
+            <dl class="specs" aria-label="exuvia highlights">
+              <div class="spec-item">
+                <dt class="spec-value">Python &amp; SQL</dt>
+                <dd class="spec-label">plain node files</dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-value">Parquet</dt>
+                <dd class="spec-label">every run kept</dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-value">React views</dt>
+                <dd class="spec-label">Arrow + DuckDB</dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-value">Apache-2.0</dt>
+                <dd class="spec-label">open source + MCP</dd>
+              </div>
+            </dl>
+
+            <div class="dag-specimen" aria-label="Interactive exuvia node graph">
+              <p class="catalog-label">Inspect a sample graph</p>
+              <div class="dag-strip" role="tablist" aria-label="Pipeline nodes">
+                <button type="button" class="dag-node" role="tab" aria-selected="false" data-node="prices" id="node-prices">prices.py</button>
+                <span class="dag-arrow" aria-hidden="true">→</span>
+                <button type="button" class="dag-node" role="tab" aria-selected="false" data-node="returns" id="node-returns">returns.py</button>
+                <span class="dag-arrow" aria-hidden="true">→</span>
+                <button type="button" class="dag-node" role="tab" aria-selected="true" data-node="rolling_vol" id="node-rolling-vol">rolling_vol.py</button>
+                <span class="dag-arrow" aria-hidden="true">→</span>
+                <button type="button" class="dag-node" role="tab" aria-selected="false" data-node="sector_summary" id="node-sector-summary">sector_summary.sql</button>
+              </div>
+
+              <div class="dag-inspector" aria-live="polite">
+                <div class="dag-inspector-bar">
+                  <span class="dag-file" id="exuvia-node-file">nodes/rolling_vol.py</span>
+                  <span class="dag-meta" id="exuvia-node-meta">cron: 0 18 * * 1-5 · reads returns</span>
+                </div>
+                <pre class="dag-code" id="exuvia-node-code">@exuvia.node(schedule="0 18 * * 1-5", cascade=True)
+def rolling_vol(returns):
+    out = returns.sort_values("date").copy()
+    out["vol_20d"] = out.groupby("ticker")["ret"].transform(
+        lambda s: s.rolling(20).std() * 252**0.5
+    )
+    return out.dropna()</pre>
+                <div class="dag-output">
+                  <span id="exuvia-node-output">1,920 rows · Parquet a2f4…5b.parquet</span>
+                  <span id="exuvia-node-status">linked to code v2</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="install-cmd" aria-label="Install exuvia command">
+              <span><span class="install-cmd-prompt" aria-hidden="true">$ </span>uv tool install exuvia</span>
+              <button type="button" class="copy-btn" id="copy-exuvia-install">Copy</button>
+            </div>
+
+            <div class="actions">
+              <a
+                class="btn btn--copper"
+                href="https://exuvia.run"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="cta-exuvia"
+              >
+                <span>Visit exuvia.run</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="secondary-links">
+                <a
+                  class="text-link"
+                  href="https://github.com/rlancer/exuvia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="link-exuvia-github"
+                  >GitHub ↗</a
+                >
+                <a
+                  class="text-link"
+                  href="https://pypi.org/project/exuvia/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="link-exuvia-pypi"
+                  >PyPI ↗</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-media">
+            <a
+              class="frame-link"
+              href="https://exuvia.run"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open exuvia at exuvia.run"
+              id="art-exuvia"
+            >
+              <figure class="art-frame art-frame--dark">
+                <div class="art-viewport">
+                  <picture>
+                    <source srcset="/img/exuvia.webp" type="image/webp" />
+                    <img
+                      src="/img/exuvia.jpg"
+                      alt="Scientific printmaking illustration of a geometric lobster shell transitioning into a directed graph of luminous nodes and edges"
+                      width="1152"
+                      height="864"
+                      loading="lazy"
+                    />
+                  </picture>
+                </div>
+                <figcaption class="art-caption">
+                  <span>exuvia.run · The graph is the interface</span>
+                  <span class="art-caption-action" aria-hidden="true">Explore →</span>
+                </figcaption>
+              </figure>
             </a>
-          </li>
-          <li>
-            <a class="work-link" href="https://sandglass.robertlancer.com">
-              <span class="pts">200</span>
-              <span class="work-name">Sandglass</span>
-              <span class="work-host">sandglass.robertlancer.com</span>
-              <span class="work-line">Four homages to Prince of Persia (1989), each built from the same brief.</span>
-            </a>
-          </li>
-          <li>
-            <a class="work-link" href="https://letterblocks.robertlancer.com">
-              <span class="pts">100</span>
-              <span class="work-name">Letter Blocks</span>
-              <span class="work-host">letterblocks.robertlancer.com</span>
-              <span class="work-line">Listen, then tap the letter, the word, or the sum.</span>
-            </a>
-          </li>
-        </ul>
-        <p class="manual">
-          <a href="https://github.com/rlancer">github.com/rlancer</a>
-        </p>
+          </div>
+        </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <p class="footer-name">Robert Lancer · New York</p>
+        <div class="footer-links">
+          <a href="https://dunderquest.com" target="_blank" rel="noopener noreferrer">dunderquest.com</a>
+          <a href="https://exuvia.run" target="_blank" rel="noopener noreferrer">exuvia.run</a>
+          <a href="https://github.com/rlancer" target="_blank" rel="noopener noreferrer">github.com/rlancer</a>
+        </div>
+      </div>
+    </footer>
+
     <script>
       if (location.hostname.includes("staging")) {
         document.documentElement.dataset.env = "staging";
       }
     </script>
-    <script type="module" src="/invaders.js"></script>
+    <script type="module" src="/site.js"></script>
   </body>
 </html>
