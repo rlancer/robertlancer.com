@@ -4,29 +4,59 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Not found — Robert Lancer</title>
-    <meta name="theme-color" content="#07060b" />
+    <meta name="theme-color" content="#030508" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="stars" aria-hidden="true"></div>
-    <main class="page missing">
-      <section class="cabinet">
-        <header class="marquee">
-          <p class="eyebrow">404</p>
-          <h1>Game<br />over</h1>
-          <p class="tag">Nothing is published at this address.</p>
-        </header>
-        <p class="manual">
-          <a href="/">Insert coin</a>
-        </p>
-      </section>
-    </main>
+    <div class="float-world" aria-hidden="true">
+      <div class="float-obj float-obj--torus-hero">
+        <picture>
+          <source srcset="/img/float-torus.webp" type="image/webp" />
+          <img src="/img/float-torus.jpg" alt="" width="840" height="840" />
+        </picture>
+      </div>
+    </div>
+
+    <div class="content-layer">
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <a class="brand" href="/">
+            <span class="brand-orb" aria-hidden="true">RL</span>
+            <span>Robert Lancer</span>
+          </a>
+          <nav class="nav" aria-label="Primary">
+            <a class="nav-link" href="https://dunderquest.com" target="_blank" rel="noopener noreferrer">Dunder Quest</a>
+            <a class="nav-link" href="https://exuvia.run" target="_blank" rel="noopener noreferrer">exuvia</a>
+            <a class="nav-link" href="https://www.linkedin.com/in/robertlancer/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="missing-stage">
+        <div class="wrap">
+          <div class="glass-panel" style="max-width: 38rem">
+            <p class="panel-eyebrow">Error 404 // Signal Lost</p>
+            <h1 class="missing-title">Not Found.</h1>
+            <p class="missing-copy">
+              Nothing is orbiting at this address. Head back to the main page to explore Dunder
+              Quest and exuvia.
+            </p>
+            <a class="chrome-btn chrome-btn--solid" href="/">
+              <span>Return to robertlancer.com</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
